@@ -17,9 +17,10 @@ import autoTable from 'jspdf-autotable';
 
 
 
+
+
 // ─── Config ───────────────────────────────────────────────────────────────────
-const SERVER_IP          = '10.18.110.244';
-const API_BASE           = `http://${SERVER_IP}:5000`;
+const API_BASE           = 'https://iot-backend-yruv.onrender.com';
 const API_URL            = `${API_BASE}/api/data`;
 const ALERTS_URL         = `${API_BASE}/api/alerts`;
 const ALARM_SUPPRESS_URL = `${API_BASE}/api/alarm/suppress`;
@@ -30,14 +31,17 @@ const CRITICAL_THRESHOLD = 10;
 const WARNING_THRESHOLD  = 25;
 const STALE_TIMEOUT_MS   = 30_000;
 
-// Fix 3: Socket with reconnection backoff config
-const socket = io(`http://${SERVER_IP}:5000`, {
+// Fix 3: Socket with reconnection backoff config pointing to production URL
+const socket = io(API_BASE, {
   reconnection:        true,
   reconnectionAttempts: 15,
   reconnectionDelay:   1000,
   reconnectionDelayMax: 10000,
   timeout:             20000,
 });
+
+
+
 
 // 🔐 Axios interceptor: Auto-add JWT token to every API request
 axios.interceptors.request.use((config) => {
